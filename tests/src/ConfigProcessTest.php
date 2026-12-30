@@ -61,7 +61,7 @@ class ConfigProcessTest extends AbstractTest
 
     private function definition(): ConfigurationInterface
     {
-        return new class implements ConfigurationInterface {
+        return new class () implements ConfigurationInterface {
             public function getConfigTreeBuilder(): TreeBuilder
             {
                 $tree = new TreeBuilder('mail');
