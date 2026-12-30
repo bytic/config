@@ -29,7 +29,7 @@ class Php extends AbstractFileParser
         } catch (Exception $exception) {
             throw new ParseException(
                 'PHP file threw an exception in ' . $path,
-                null,
+                0,
                 $exception,
             );
         }

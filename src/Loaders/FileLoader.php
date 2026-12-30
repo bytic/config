@@ -3,6 +3,7 @@
 namespace Nip\Config\Loaders;
 
 use Nip\Config\Exception\RuntimeException;
+use Nip\Config\Exception\UnsupportedFormatException;
 use Nip\Config\FileParser\AbstractFileParser;
 
 /**
@@ -11,7 +12,6 @@ use Nip\Config\FileParser\AbstractFileParser;
  */
 class FileLoader extends AbstractLoader
 {
-
     /**
      * Registered config file extensions.
      * key is extension, value is reader instance or plugin name
@@ -24,6 +24,7 @@ class FileLoader extends AbstractLoader
         'json' => 'Json',
         'xml' => 'Xml',
         'yaml' => 'Yaml',
+        'yml' => 'Yaml',
     ];
     /**
      * @var
@@ -36,10 +37,19 @@ class FileLoader extends AbstractLoader
 
     /**
      * @return mixed
+     * @throws UnsupportedFormatException If there is no parser for the file extension
      */
     protected function getData()
     {
-        $type = self::$extensions[$this->getExtension()];
+        $extension = $this->getExtension();
+        if (!isset(self::$extensions[$extension])) {
+            throw new UnsupportedFormatException(sprintf(
+                'Filename "%s" has the unsupported extension "%s"',
+                $this->getResolvedPath(),
+                $extension
+            ));
+        }
+        $type = self::$extensions[$extension];
 
         return $this->getFileParser($type)->setPath($this->getResolvedPath())->parse();
     }

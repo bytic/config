@@ -17,8 +17,9 @@ ByTIC Config component
 PHP 8.0 or later and Symfony Config 5, 6, 7, or 8 are supported. Symfony
 versions have their own PHP requirements; Symfony 8 requires PHP 8.4 or later.
 Existing `Nip\Config` classes, the `config()` helper, and INI/PHP loading remain
-available. Symfony Config is a dependency, but this package does not yet expose
-Symfony's configuration tree or loader APIs.
+available. JSON, YAML (`.yaml` and `.yml`, read with Symfony Yaml) and XML files
+can be loaded too. This package does not yet expose Symfony's configuration tree
+or loader APIs.
 
 The console commands remain based on ByTIC Console. Subclasses overriding their
 `configure()` method must declare `: void` for compatibility with Symfony Console 8.

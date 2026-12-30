@@ -25,7 +25,9 @@ class Ini extends AbstractFileParser
         }
         if ($data === false) {
             $error = error_get_last();
-            throw new ParseException($error);
+            throw new ParseException(
+                $error['message'] ?? sprintf('The INI file "%s" is not valid', $this->getPath())
+            );
         }
 
         return $data;
