@@ -12,7 +12,6 @@ use Nip\Config\FileParser\AbstractFileParser;
  */
 class FileLoader extends AbstractLoader
 {
-
     /**
      * Registered config file extensions.
      * key is extension, value is reader instance or plugin name
