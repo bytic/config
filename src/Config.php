@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Nip\Config;
@@ -6,6 +7,9 @@ namespace Nip\Config;
 use ArrayAccess;
 use Countable;
 use Iterator;
+use Symfony\Component\Config\Definition\ConfigurationInterface;
+use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
+use Symfony\Component\Config\Definition\Processor;
 
 /**
  * Class Repository
@@ -395,5 +399,28 @@ class Config implements Countable, Iterator, ArrayAccess
     public function key(): mixed
     {
         return key($this->data);
+    }
+
+    /**
+     * Check the values against a Symfony configuration tree.
+     *
+     * The original object is not changed. The returned one also holds the default values of the tree.
+     *
+     * @param ConfigurationInterface $definition
+     * @param string|null $key Check only the values under this key, for example "cache". Null checks everything.
+     * @return static
+     * @throws InvalidConfigurationException When a value is missing, unknown or of the wrong type
+     */
+    public function process(ConfigurationInterface $definition, ?string $key = null)
+    {
+        $values = $key === null ? $this : $this->get($key, []);
+        if ($values instanceof self) {
+            $values = $values->toArray();
+        }
+
+        return new static(
+            (new Processor())->processConfiguration($definition, [$values]),
+            $this->allowModifications
+        );
     }
 }
